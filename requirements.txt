@@ -1,0 +1,10 @@
+streamlit
+pandas
+plotly
+numpy
+reportlab
+qiskit
+qiskit-ibm-runtime
+openpyxl
+qrcode
+pillow
