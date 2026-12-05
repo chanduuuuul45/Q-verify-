@@ -9,7 +9,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 
-st.set_page_config(page_title="Q-VERIFY PRO", page_icon="⚛️", layout="wide")
+st.set_page_config(page_title="Q-VERIFY", page_icon="⚛️", layout="wide")
 
 # ---------- ALL COUNTRIES LANGUAGES ----------
 LANG = {
@@ -108,7 +108,7 @@ def make_qr(text):
 def gen_pdf(cid,name,country,tt,mode,backend,job,total,q,fid,stab):
     buf=io.BytesIO(); c=canvas.Canvas(buf,pagesize=A4); w,h=A4
     c.setStrokeColor(colors.HexColor("#FFD700")); c.setLineWidth(3); c.rect(30,30,w-60,h-60)
-    c.setFillColor(colors.HexColor("#0F172A")); c.setFont("Helvetica-Bold",28); c.drawCentredString(w/2,h-95,"Q-VERIFY PRO")
+    c.setFillColor(colors.HexColor("#0F172A")); c.setFont("Helvetica-Bold",28); c.drawCentredString(w/2,h-95,"Q-VERIFY")
     c.setFont("Helvetica",12); c.setFillColor(colors.HexColor("#475569")); c.drawCentredString(w/2,h-118,"Verify Quantum. Trust Results. | 100% FREE")
     c.setFillColor(colors.HexColor("#0F172A")); c.setFont("Helvetica-Bold",20); c.drawCentredString(w/2,h-180,"QUANTUM VERIFICATION CERTIFICATE")
     c.setFont("Helvetica-Bold",11); c.drawCentredString(w/2,h-210,f"Certificate ID: {cid} | Date: {datetime.now().strftime('%d %B %Y')}")
@@ -153,7 +153,7 @@ def show_result(counts, test_type):
     buf=io.BytesIO(); df_out.to_excel(buf, index=False); c3.download_button("⬇️ Download Excel", buf.getvalue(), "result.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 # ---------- HEADER - FIRST THING USER SEES ----------
-st.title("⚛️ Q-VERIFY PRO")
+st.title("⚛️ Q-VERIFY")
 st.markdown("<div style='text-align:center;color:white;font-size:17px;'><b>Main Use:</b> Quantum Result Nijamena? Check Cheyi + FREE Certificate Theesko</div>", unsafe_allow_html=True)
 st.markdown("<div style='text-align:center;color:#22C55E;font-weight:800;font-size:16px;'>✅ 100% FREE &nbsp;|&nbsp; ✅ No Sign-Up &nbsp;|&nbsp; ✅ 5 Seconds Lo Result</div>", unsafe_allow_html=True)
 st.markdown("---")
@@ -281,7 +281,7 @@ with t6:
         q,fid,stab,total=st.session_state.last
         st.success(f"Ready! Name: {user_name or 'Student'} | Q-Score: {q:.2f}% | Fidelity: {fid:.2f}%")
         if not user_name: st.warning("Sidebar lo name pettu. Lekapothe 'Student' ani vasthundi.")
-        st.markdown(f'<div class="preview-box"><div style="font-size:24px;font-weight:900;color:#0F172A;">Q-VERIFY PRO</div><div style="color:#475569;font-size:12px;">Verify Quantum. Trust Results. | 100% FREE</div><div style="font-size:18px;font-weight:800;margin:14px 0;">QUANTUM VERIFICATION CERTIFICATE</div><div style="font-size:12px;color:#475569;">This is to certify that</div><div style="font-size:26px;font-weight:900;color:#1E3A8A;">{user_name or "Student"}</div><div style="font-size:13px;color:#475569;">Country: {country} | Test: {test_type}</div><div style="background:#F8FAFC;border:1px solid #1E3A8A;border-radius:10px;padding:14px;margin:14px 0;"><div style="font-size:28px;font-weight:900;color:#1E3A8A;">Q-Score: {q:.2f}%</div><div style="font-size:14px;">Fidelity: {fid:.2f}% | Stability: {stab:.2f}%</div></div><div style="font-size:11px;color:#334155;">ID: {st.session_state.cert_id} | Backend: {st.session_state.backend_name} | Job: {st.session_state.job_id} | Shots: {total}</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="preview-box"><div style="font-size:24px;font-weight:900;color:#0F172A;">Q-VERIFY</div><div style="color:#475569;font-size:12px;">Verify Quantum. Trust Results. | 100% FREE</div><div style="font-size:18px;font-weight:800;margin:14px 0;">QUANTUM VERIFICATION CERTIFICATE</div><div style="font-size:12px;color:#475569;">This is to certify that</div><div style="font-size:26px;font-weight:900;color:#1E3A8A;">{user_name or "Student"}</div><div style="font-size:13px;color:#475569;">Country: {country} | Test: {test_type}</div><div style="background:#F8FAFC;border:1px solid #1E3A8A;border-radius:10px;padding:14px;margin:14px 0;"><div style="font-size:28px;font-weight:900;color:#1E3A8A;">Q-Score: {q:.2f}%</div><div style="font-size:14px;">Fidelity: {fid:.2f}% | Stability: {stab:.2f}%</div></div><div style="font-size:11px;color:#334155;">ID: {st.session_state.cert_id} | Backend: {st.session_state.backend_name} | Job: {st.session_state.job_id} | Shots: {total}</div></div>', unsafe_allow_html=True)
         st.markdown("<br>", unsafe_allow_html=True)
         pdf=gen_pdf(st.session_state.cert_id, user_name, country, test_type, st.session_state.mode, st.session_state.backend_name, st.session_state.job_id, total, q, fid, stab)
         st.download_button("⬇️ Download FREE Certificate PDF", pdf, f"{st.session_state.cert_id}.pdf", "application/pdf", type="primary")
@@ -289,4 +289,4 @@ with t6:
         st.info("Mundhu Verify / IBM Live / Lab lo test cheyi. Tarvata ikkada certificate vasthundi.")
 
 st.markdown("---")
-st.markdown("<div style='text-align:center;color:#FFD700;font-weight:800;'>Q-VERIFY PRO | 100% FREE Verification | Trusted Worldwide 🌍</div>", unsafe_allow_html=True)
+st.markdown("<div style='text-align:center;color:#FFD700;font-weight:800;'>Q-VERIFY | 100% FREE Verification | Trusted Worldwide 🌍</div>", unsafe_allow_html=True)
